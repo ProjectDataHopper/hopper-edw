@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy and a working DTAP street &mdash; As-Is</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#1d232b;overflow:hidden}
+body{font-family:"Segoe UI","Helvetica Neue",Arial,"Liberation Sans",sans-serif;color:#1f2933}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+.slide{position:absolute;inset:0;background:#fff;padding:54px 64px 64px;display:none;flex-direction:column}
+.slide.active{display:flex}
+.slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:#ffe615}
+.slide h2{font-size:34px;font-weight:600;margin:0 0 22px;color:#16202b;letter-spacing:-.2px}
+.slide h3{font-size:21px;margin:0 0 10px;color:#2b4a6f;font-weight:600}
+.slide h4{font-size:19px;margin:0 0 6px;color:#16202b;font-weight:600}
+.slide p,.slide li{font-size:21px;line-height:1.4}
+.slide ul,.slide ol{margin:0 0 16px;padding-left:22px}.slide li{margin:0 0 5px}
+.content{flex:1;min-height:0;display:flex;flex-direction:column}
+.footer{position:absolute;left:64px;right:64px;bottom:20px;display:flex;justify-content:space-between;font-size:13px;color:#7b8794;border-top:1px solid #e4e7eb;padding-top:8px}
+code{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.88em;background:#f1f3f5;padding:1px 5px;border-radius:3px}
+b{font-weight:600}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:44px;flex:1}
+.cols2.wide-l{grid-template-columns:1.15fr .85fr}.cols2.wide-r{grid-template-columns:1fr 1fr}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.cols3 .card p{font-size:21px}.cols3 .card h4{font-size:21px;margin-bottom:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:18px;flex:1;max-height:520px}
+.card{background:#f5f7f9;border:1px solid #e1e5ea;border-radius:8px;padding:20px 22px}
+.card p{font-size:19px;margin:0;line-height:1.35}
+.card.hl{background:#16202b;border-color:#16202b}.card.hl h4,.card.hl p{color:#fff}.card.hl h4{color:#ffe615}
+.muted{color:#6b7785}
+/* title */
+.slide.title{background:#16202b;color:#fff}
+.titlewrap{margin:auto 0;max-width:1060px}
+.kicker{font-size:18px;letter-spacing:2px;text-transform:uppercase;color:#ffe615;margin-bottom:18px}
+h1.big{font-size:64px;margin:0 0 14px;font-weight:600;line-height:1.1;color:#fff}
+.sub{font-size:30px;color:#c9d2dc;margin:0 0 46px}
+.meta{display:flex;gap:40px;font-size:17px;color:#9aa8b6;border-top:1px solid #3a4655;padding-top:16px}
+.slide.title .footer{color:#6f7d8c;border-color:#2d3846}
+.next .card{background:#222d3a;border-color:#334255}.next .card h4{color:#ffe615}.next .card p{color:#d7dee6}
+.nextcols{margin-top:20px;flex:none}.sub2{font-size:22px!important;color:#c9d2dc;margin-top:36px}
+/* chain */
+.chain{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cbox{width:300px;text-align:center;padding:7px 10px;border:1.5px solid #9fb0c3;border-radius:6px;font-size:17px;background:#fff}
+.cbox.accent{background:#eaf0f7;border-color:#2b4a6f;color:#16202b;font-weight:600}
+.carr{color:#7b8794;font-size:15px;line-height:17px}.cap{margin-top:10px;font-size:16px;color:#2b4a6f;font-weight:600}
+/* rule */
+.rule{background:#16202b;color:#fff;border-radius:10px;padding:30px 40px;margin-bottom:28px}
+.quote{font-size:34px;line-height:1.3;font-weight:500}.qsrc{margin-top:12px;color:#ffe615;font-size:16px;letter-spacing:1px;text-transform:uppercase}
+/* diagram */
+svg.dtap{width:100%;height:auto;max-height:432px}
+.dtap .colh{font-size:13px;fill:#4a5562;font-weight:600}
+.dtap .box{fill:#eaf0f7;stroke:#2b4a6f;stroke-width:1.3}.dtap .box.pbox{fill:#16202b;stroke:#16202b}
+.dtap .box.warn{fill:#fdf1d6;stroke:#c8891a}
+.dtap .bt{font-size:14px;fill:#16202b}.dtap .pbox+text{fill:#fff}
+.dtap .env{fill:#2b4a6f}.dtap .env.prod{fill:#16202b}.dtap .envk{font-size:22px;font-weight:700;fill:#fff}
+.dtap .flow{stroke:#5b6675;stroke-width:1.5}
+.dtap .sep{stroke:#9aa3ad;stroke-dasharray:4 4}.dtap .seplbl{font-size:12px;fill:#7b8794}
+.dtap .syn{fill:#fff;stroke:#8b6fb3;stroke-width:1.2}.dtap .syn.strong{fill:#efe8f8}
+.dtap .synt{font-size:12px;fill:#5b3f8a}
+.dtap .refl{font-size:13px;font-weight:700;text-anchor:middle}
+.dtap .xmark line{stroke:#a3262a;stroke-width:3.5;stroke-linecap:round}
+.legend{display:flex;gap:28px;font-size:15px;color:#3e4c59;margin-top:6px;flex-wrap:wrap}
+.legend.mt{margin-top:14px}
+.lg{display:inline-block;width:22px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.lg.ok{background:#2f6f4e}.lg.syn{background:#fff;border:1.5px solid #8b6fb3}.lg.syn.strong{background:#efe8f8}
+.lg.warn{background:#fdf1d6;border:1.5px solid #c8891a}.lg.x{background:#a3262a}
+.foot-note{font-size:17px!important;color:#3e4c59;margin:10px 0 0;border-left:4px solid #ffe615;padding-left:12px}
+.slide.diagram h2{margin-bottom:12px}
+/* problems */
+.pnum{position:absolute;top:24px;right:64px;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#a3262a;font-weight:700}
+.scc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.scc .col{background:#f5f7f9;border-radius:8px;padding:22px 24px;border-top:4px solid #9aa3ad}
+.scc .col:nth-child(1){border-top-color:#c8891a}.scc .col:nth-child(2){border-top-color:#2b4a6f}.scc .col:nth-child(3){border-top-color:#a3262a}
+.scc li{font-size:23px;margin-bottom:12px}.scc h4{font-size:21px;margin-bottom:12px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px}
+.dot.s{background:#c8891a}.dot.r{background:#2b4a6f}.dot.c{background:#a3262a}
+.cycle{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr 26px 1fr;align-items:center;margin-top:20px;gap:0}
+.cstep{background:#16202b;color:#fff;border-radius:6px;padding:9px 10px;font-size:16px;text-align:center;min-height:62px;display:flex;align-items:center;justify-content:center}
+.cstep.warnstep{background:#a3262a}.carrow{text-align:center;color:#5b6675;font-size:20px}
+.cback{grid-column:1/-1;text-align:center;font-size:15px;color:#a3262a;margin-top:6px;font-weight:600}
+.slide.problem .scc + .cycle{margin-top:18px}
+.who{margin-top:auto;margin-bottom:8px;font-size:19px;color:#2b4a6f;background:#eaf0f7;border-radius:6px;padding:10px 16px}.who b{color:#16202b}
+/* RI */
+.ri{display:flex;flex-direction:column;gap:9px}
+.riapp{border:1.5px solid #8b6fb3;border-radius:7px;overflow:hidden}
+.rih{background:#efe8f8;color:#5b3f8a;font-weight:600;font-size:15px;padding:4px 12px}.rib{font-size:16px;padding:6px 12px}
+.riarrow{text-align:center;color:#a3262a;font-size:20px;letter-spacing:30px}
+.riedw{background:#fdf1d6;border:1.5px solid #c8891a;border-radius:7px;padding:10px 12px;font-size:16px}
+.ricap{font-size:13px;color:#7b8794;text-align:right}
+/* onboarding */
+.lead{font-size:21px!important}
+.callout{background:#16202b;color:#fff;border-radius:8px;padding:14px 18px;font-size:18px;line-height:1.4}
+.callout b{color:#ffe615}
+table{border-collapse:collapse}
+.onb{width:100%;font-size:16px;margin-top:6px}.onb th,.onb td{border:1px solid #d5dbe1;padding:10px 8px;text-align:center}
+.onb thead th{background:#2b4a6f;color:#fff;font-weight:600}.onb tbody th{background:#eaf0f7;font-size:20px}
+.onb td.y{background:#efe8f8;color:#5b3f8a}.onb tr.p th{background:#16202b;color:#fff}.onb td.n{background:#f1f3f5;color:#7b8794;font-style:italic}
+.cap2{font-size:16px!important;color:#5b3f8a;margin-top:10px}
+/* attempts */
+.card.att{margin-bottom:12px;border-left:5px solid #a3262a}.card.att h4{margin:0;font-weight:500}
+ul.hard li{margin-bottom:9px}
+ul.tight li{font-size:19px;margin-bottom:3px}
+ul.gaps li{margin-bottom:10px}
+.src{font-size:14px!important;color:#7b8794;margin-top:20px}
+/* matrix */
+.matrix{width:100%;font-size:17px}
+.matrix th,.matrix td{border-bottom:1px solid #e1e5ea;padding:11px 8px;text-align:center}
+.matrix thead th{font-size:15px;color:#2b4a6f;vertical-align:bottom;border-bottom:2px solid #2b4a6f}
+.matrix tbody th{text-align:left;font-weight:600;white-space:nowrap}
+.matrix thead th:first-child{text-align:left;color:#7b8794;font-weight:500}
+.m{font-size:22px;line-height:1}.m.p{color:#a3262a}.m.s{color:#2b4a6f}
+.legend .m{font-size:17px}
+ol.req li{margin-bottom:9px}ul.q li{margin-bottom:9px}
+/* notes */
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:#fffbe0;border-top:3px solid #ffe615;padding:14px 24px;font-size:16px;line-height:1.45;color:#1f2933;display:none;z-index:10}
+#notes.show{display:block}#notes .nh{font-weight:700;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#7b6a00;margin-bottom:4px}
+.speaker-notes{display:none}
+#help{position:fixed;right:12px;top:10px;color:#7b8794;font-size:12px;z-index:5;transition:opacity 1s}#help.gone{opacity:0}
+@media print{html,body{overflow:visible;background:#fff}#stage{position:static;transform:none!important}.slide{display:flex!important;position:relative;page-break-after:always;height:720px}#notes,#help{display:none!important}@page{size:1280px 720px;margin:0}}
+</style></head><body>
+<div id="help">&larr; &rarr; / click to navigate &middot; n: notes &middot; f: fullscreen</div>
+<div id="stage"><section class="slide title" data-title="Privacy and a working DTAP street"><div class="content"><div class="titlewrap">
+<div class="kicker">Hopper EDW &middot; Enterprise Data Warehouse</div>
+<h1 class="big">Privacy and a working DTAP street</h1>
+<p class="sub">As-Is situation &amp; problem statement</p>
+<div class="meta"><span>Deck 1 of 2 &mdash; the problems only, no solutions yet</span><span>Prepared for Matt Casters &amp; EDW stakeholders</span></div>
+</div></div><div class="footer"><span>Hopper EDW &middot; Privacy in the DTAP street &middot; As-Is</span><span>1 / 16</span></div><aside class="speaker-notes">Purpose of this deck: agree on the problem before anyone proposes a fix. Deck 2 will brainstorm methodology and software. Ask the room to hold back on solutions until the last slide.</aside></section><section class="slide " data-title="Context: the EDW in a DTAP street"><h2>Context: the EDW in a DTAP street</h2><div class="content"><div class="cols2">
+<div>
+<h3>The organisation</h3>
+<ul>
+<li>Governmental organisation</li>
+<li>Software delivery through a <b>DTAP street</b>: Development &rarr; Test &rarr; Acceptance &rarr; Production</li>
+<li>Many source applications, built by separate development teams, feed the EDW</li>
+</ul>
+<h3>The EDW chain (in every environment)</h3>
+<ul>
+<li>Source apps publish via <b>Kafka topics</b> (CRUD messages) or <b>DB extracts</b></li>
+<li>Landed in a <b>data lake</b>, modelled in a <b>Data Vault (DV)</b>, derived into a <b>Business Vault (BV)</b> and <b>Data Marts (DM)</b></li>
+<li>Consumed by <b>reports and dashboards</b></li>
+</ul>
+</div>
+<div class="chain">
+<div class="cbox">Source applications</div><div class="carr">&darr;</div>
+<div class="cbox">Kafka topics / DB extracts</div><div class="carr">&darr;</div>
+<div class="cbox">Data lake</div><div class="carr">&darr;</div>
+<div class="cbox accent">Data Vault (DV)</div><div class="carr">&darr;</div>
+<div class="cbox accent">Business Vault (BV)</div><div class="carr">&darr;</div>
+<div class="cbox accent">Data Marts (DM)</div><div class="carr">&darr;</div>
+<div class="cbox">Reports / dashboards</div>
+<div class="cap">&times; 4 environments: D, T, A, P</div>
+</div></div></div><div class="footer"><span>Hopper EDW &middot; Privacy in the DTAP street &middot; As-Is</span><span>2 / 16</span></div><aside class="speaker-notes">The whole chain exists four times. Every layer depends on the content of the layer before it — which is why the content of the source environments matters so much for everything downstream.</aside></section><section class="slide " data-title="The rule"><h2>The rule</h2><div class="content"><div class="rule">
+<div class="quote">&ldquo;No production data shall be present on non-production environments &mdash; unless it is properly masked to hide PII.&rdquo;</div>
+<div class="qsrc">Organisational decision</div>
+</div>
+<div class="cols3 small-gap">
+<div class="card"><h4>Why it makes sense</h4><p>In line with general GDPR principles such as <b>data minimisation</b> and <b>purpose limitation</b>: personal data should not be spread to places that don't need it.</p></div>
+<div class="card"><h4>What it means for the EDW</h4><p>D, T and A may only contain <b>masked</b> production data or <b>non-production</b> (synthetic / test) data.</p></div>
+<div class="card"><h4>What this deck accepts</h4><p>The rule is a given. The question is <b>how to keep delivering a reliable EDW</b> while respecting it.</p></div>
+</div></div><div class="footer"><span>Hopper EDW &middot; Privacy in the DTAP street &middot; As-Is</span><span>3 / 16</span></div><aside class="speaker-notes">Make clear we&#x27;re not debating the rule. We only name GDPR principles in general terms; no legal claims are made here. Privacy officers in the room: this deck is on your side of the rule.</aside></section><section class="slide diagram" data-title="How it used to work"><h2>How it used to work</h2><div class="content"><svg viewBox="0 0 1140 385" class="dtap" role="img" aria-label="DTAP street data flow"><defs><marker id="ahbefore" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5b6675"/></marker><marker id="ahrbefore" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f6f4e"/></marker></defs><text x="209.0" y="14" class="colh" text-anchor="middle">Source apps</text><text x="349.0" y="14" class="colh" text-anchor="middle">Kafka topics /</text><text x="349.0" y="29" class="colh" text-anchor="middle">DB extracts</text><text x="489.0" y="14" class="colh" text-anchor="middle">Data lake</text><text x="629.0" y="14" class="colh" text-anchor="middle">Data Vault</text><text x="629.0" y="29" class="colh" text-anchor="middle">(DV)</text><text x="769.0" y="14" class="colh" text-anchor="middle">Business</text><text x="769.0" y="29" class="colh" text-anchor="middle">Vault (BV)</text><text x="909.0" y="14" class="colh" text-anchor="middle">Data Marts</text><text x="909.0" y="29" class="colh" text-anchor="middle">(DM)</text><text x="1049.0" y="14" class="colh" text-anchor="middle">Reports /</text><text x="1049.0" y="29" class="colh" text-anchor="middle">dashboards</text><line x1="10" y1="306" x2="1130" y2="306" class="sep"/><text x="1128" y="300" class="seplbl" text-anchor="end">non-production ▲ / production ▼</text><rect x="10" y="58" width="40" height="50" rx="6" class="env"/><text x="30" y="90" class="envk" text-anchor="middle">D</text><rect x="150" y="58" width="118" height="50" rx="5" class="box"/><text x="209.0" y="88" class="bt" text-anchor="middle">Apps</text><line x1="270" y1="83.0" x2="287" y2="83.0" class="flow" marker-end="url(#ahbefore)"/><rect x="290" y="58" width="118" height="50" rx="5" class="box"/><text x="349.0" y="88" class="bt" text-anchor="middle">Kafka / extracts</text><line x1="410" y1="83.0" x2="427" y2="83.0" class="flow" marker-end="url(#ahbefore)"/><rect x="430" y="58" width="118" height="50" rx="5" class="box"/><text x="489.0" y="88" class="bt" text-anchor="middle">Lake</text><line x1="550" y1="83.0" x2="567" y2="83.0" class="flow" marker-end="url(#ahbefore)"/><rect x="570" y="58" width="118" height="50" rx="5" class="box"/><text x="629.0" y="88" class="bt" text-anchor="middle">DV</text><line x1="690" y1="83.0" x2="707" y2="83.0" class="flow" marker-end="url(#ahbefore)"/><rect x="710" y="58" width="118" height="50" rx="5" class="box"/><text x="769.0" y="88" class="bt" text-anchor="middle">BV</text><line x1="830" y1="83.0" x2="847" y2="83.0" class="flow" marker-end="url(#ahbefore)"/><rect x="850" y="58" width="118" height="50" rx="5" class="box"/><text x="909.0" y="88" class="bt" text-anchor="middle">DM</text><line x1="970" y1="83.0" x2="987" y2="83.0" class="flow" marker-end="url(#ahbefore)"/><rect x="990" y="58" width="118" height="50" rx="5" class="box"/><text x="1049.0" y="88" class="bt" text-anchor="middle">Reports</text><rect x="150" y="111" width="178" height="20" rx="10" class="syn"/><text x="239.0" y="125" class="synt" text-anchor="middle">+ synthetic data (per team)</text><rect x="10" y="140" width="40" height="50" rx="6" class="env"/><text x="30" y="172" class="envk" text-anchor="middle">T</text><rect x="150" y="140" width="118" height="50" rx="5" class="box"/><text x="209.0" y="170" class="bt" text-anchor="middle">Apps</text><line x1="270" y1="165.0" x2="287" y2="165.0" class="flow" marker-end="url(#ahbefore)"/><rect x="290" y="140" width="118" height="50" rx="5" class="box"/><text x="349.0" y="170" class="bt" text-anchor="middle">Kafka / extracts</text><line x1="410" y1="165.0" x2="427" y2="165.0" class="flow" marker-end="url(#ahbefore)"/><rect x="430" y="140" width="118" height="50" rx="5" class="box"/><text x="489.0" y="170" class="bt" text-anchor="middle">Lake</text><line x1="550" y1="165.0" x2="567" y2="165.0" class="flow" marker-end="url(#ahbefore)"/><rect x="570" y="140" width="118" height="50" rx="5" class="box"/><text x="629.0" y="170" class="bt" text-anchor="middle">DV</text><line x1="690" y1="165.0" x2="707" y2="165.0" class="flow" marker-end="url(#ahbefore)"/><rect x="710" y="140" width="118" height="50" rx="5" class="box"/><text x="769.0" y="170" class="bt" text-anchor="middle">BV</text><line x1="830" y1="165.0" x2="847" y2="165.0" class="flow" marker-end="url(#ahbefore)"/><rect x="850" y="140" width="118" height="50" rx="5" class="box"/><text x="909.0" y="170" class="bt" text-anchor="middle">DM</text><line x1="970" y1="165.0" x2="987" y2="165.0" class="flow" marker-end="url(#ahbefore)"/><rect x="990" y="140" width="118" height="50" rx="5" class="box"/><text x="1049.0" y="170" class="bt" text-anchor="middle">Reports</text><rect x="150" y="193" width="178" height="20" rx="10" class="syn"/><text x="239.0" y="207" class="synt" text-anchor="middle">+ synthetic data (per team)</text><rect x="10" y="222" width="40" height="50" rx="6" class="env"/><text x="30" y="254" class="envk" text-anchor="middle">A</text><rect x="150" y="222" width="118" height="50" rx="5" class="box"/><text x="209.0" y="252" class="bt" text-anchor="middle">Apps</text><line x1="270" y1="247.0" x2="287" y2="247.0" class="flow" marker-end="url(#ahbefore)"/><rect x="290" y="222" width="118" height="50" rx="5" class="box"/><text x="349.0" y="252" class="bt" text-anchor="middle">Kafka / extracts</text><line x1="410" y1="247.0" x2="427" y2="247.0" class="flow" marker-end="url(#ahbefore)"/><rect x="430" y="222" width="118" height="50" rx="5" class="box"/><text x="489.0" y="252" class="bt" text-anchor="middle">Lake</text><line x1="550" y1="247.0" x2="567" y2="247.0" class="flow" marker-end="url(#ahbefore)"/><rect x="570" y="222" width="118" height="50" rx="5" class="box"/><text x="629.0" y="252" class="bt" text-anchor="middle">DV</text><line x1="690" y1="247.0" x2="707" y2="247.0" class="flow" marker-end="url(#ahbefore)"/><rect x="710" y="222" width="118" height="50" rx="5" class="box"/><text x="769.0" y="252" class="bt" text-anchor="middle">BV</text><line x1="830" y1="247.0" x2="847" y2="247.0" class="flow" marker-end="url(#ahbefore)"/><rect x="850" y="222" width="118" height="50" rx="5" class="box"/><text x="909.0" y="252" class="bt" text-anchor="middle">DM</text><line x1="970" y1="247.0" x2="987" y2="247.0" class="flow" marker-end="url(#ahbefore)"/><rect x="990" y="222" width="118" height="50" rx="5" class="box"/><text x="1049.0" y="252" class="bt" text-anchor="middle">Reports</text><rect x="150" y="275" width="178" height="20" rx="10" class="syn"/><text x="239.0" y="289" class="synt" text-anchor="middle">+ synthetic data (per team)</text><rect x="10" y="326" width="40" height="50" rx="6" class="env prod"/><text x="30" y="358" class="envk" text-anchor="middle">P</text><rect x="150" y="326" width="118" height="50" rx="5" class="box pbox"/><text x="209.0" y="356" class="bt" text-anchor="middle">Apps</text><line x1="270" y1="351.0" x2="287" y2="351.0" class="flow" marker-end="url(#ahbefore)"/><rect x="290" y="326" width="118" height="50" rx="5" class="box pbox"/><text x="349.0" y="356" class="bt" text-anchor="middle">Kafka / extracts</text><line x1="410" y1="351.0" x2="427" y2="351.0" class="flow" marker-end="url(#ahbefore)"/><rect x="430" y="326" width="118" height="50" rx="5" class="box pbox"/><text x="489.0" y="356" class="bt" text-anchor="middle">Lake</text><line x1="550" y1="351.0" x2="567" y2="351.0" class="flow" marker-end="url(#ahbefore)"/><rect x="570" y="326" width="118" height="50" rx="5" class="box pbox"/><text x="629.0" y="356" class="bt" text-anchor="middle">DV</text><line x1="690" y1="351.0" x2="707" y2="351.0" class="flow" marker-end="url(#ahbefore)"/><rect x="710" y="326" width="118" height="50" rx="5" class="box pbox"/><text x="769.0" y="356" class="bt" text-anchor="middle">BV</text><line x1="830" y1="351.0" x2="847" y2="351.0" class="flow" marker-end="url(#ahbefore)"/><rect x="850" y="326" width="118" height="50" rx="5" class="box pbox"/><text x="909.0" y="356" class="bt" text-anchor="middle">DM</text><line x1="970" y1="351.0" x2="987" y2="351.0" class="flow" marker-end="url(#ahbefore)"/><rect x="990" y="326" width="118" height="50" rx="5" class="box pbox"/><text x="1049.0" y="356" class="bt" text-anchor="middle">Reports</text><line x1="50" y1="351.0" x2="100" y2="351.0" stroke="#2f6f4e" stroke-width="2.5"/><line x1="100" y1="351.0" x2="100" y2="83.0" stroke="#2f6f4e" stroke-width="2.5"/><line x1="100" y1="83.0" x2="146" y2="83.0" stroke="#2f6f4e" stroke-width="2.5" marker-end="url(#ahrbefore)"/><line x1="100" y1="165.0" x2="146" y2="165.0" stroke="#2f6f4e" stroke-width="2.5" marker-end="url(#ahrbefore)"/><line x1="100" y1="247.0" x2="146" y2="247.0" stroke="#2f6f4e" stroke-width="2.5" marker-end="url(#ahrbefore)"/><text x="88" y="312" class="refl" transform="rotate(-90 88 312)" fill="#2f6f4e">refresh: copy of P</text></svg><div class="legend"><span><i class="lg ok"></i>Refresh: copy of production into D/T/A</span><span><i class="lg syn"></i>Synthetic data added on top by each source-app team</span></div><p class="foot-note">Production copies (&ldquo;refreshes&rdquo;) gave non-prod a realistic base. Source-app teams generated synthetic data <b>on top</b> &mdash; already straining cross-application referential integrity in the EDW.</p></div><div class="footer"><span>Hopper EDW &middot; Privacy in the DTAP street &middot; As-Is</span><span>4 / 16</span></div><aside class="speaker-notes">Even in the &quot;good old days&quot; it wasn&#x27;t great: the synthetic overlay from each team didn&#x27;t line up across applications. But at least most of the data was realistic.</aside></section><section class="slide diagram" data-title="What changed: refreshes have stopped"><h2>What changed: refreshes have stopped</h2><div class="content"><svg viewBox="0 0 1140 385" class="dtap" role="img" aria-label="DTAP street data flow"><defs><marker id="ahnow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5b6675"/></marker><marker id="ahrnow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9aa3ad"/></marker></defs><text x="209.0" y="14" class="colh" text-anchor="middle">Source apps</text><text x="349.0" y="14" class="colh" text-anchor="middle">Kafka topics /</text><text x="349.0" y="29" class="colh" text-anchor="middle">DB extracts</text><text x="489.0" y="14" class="colh" text-anchor="middle">Data lake</text><text x="629.0" y="14" class="colh" text-anchor="middle">Data Vault</text><text x="629.0" y="29" class="colh" text-anchor="middle">(DV)</text><text x="769.0" y="14" class="colh" text-anchor="middle">Business</text><text x="769.0" y="29" class="colh" text-anchor="middle">Vault (BV)</text><text x="909.0" y="14" class="colh" text-anchor="middle">Data Marts</text><text x="909.0" y="29" class="colh" text-anchor="middle">(DM)</text><text x="1049.0" y="14" class="colh" text-anchor="middle">Reports /</text><text x="1049.0" y="29" class="colh" text-anchor="middle">dashboards</text><line x1="10" y1="306" x2="1130" y2="306" class="sep"/><text x="1128" y="300" class="seplbl" text-anchor="end">non-production ▲ / production ▼</text><rect x="10" y="58" width="40" height="50" rx="6" class="env"/><text x="30" y="90" class="envk" text-anchor="middle">D</text><rect x="150" y="58" width="118" height="50" rx="5" class="box"/><text x="209.0" y="88" class="bt" text-anchor="middle">Apps</text><line x1="270" y1="83.0" x2="287" y2="83.0" class="flow" marker-end="url(#ahnow)"/><rect x="290" y="58" width="118" height="50" rx="5" class="box"/><text x="349.0" y="88" class="bt" text-anchor="middle">Kafka / extracts</text><line x1="410" y1="83.0" x2="427" y2="83.0" class="flow" marker-end="url(#ahnow)"/><rect x="430" y="58" width="118" height="50" rx="5" class="box"/><text x="489.0" y="88" class="bt" text-anchor="middle">Lake</text><line x1="550" y1="83.0" x2="567" y2="83.0" class="flow" marker-end="url(#ahnow)"/><rect x="570" y="58" width="118" height="50" rx="5" class="box warn"/><text x="629.0" y="88" class="bt" text-anchor="middle">DV</text><line x1="690" y1="83.0" x2="707" y2="83.0" class="flow" marker-end="url(#ahnow)"/><rect x="710" y="58" width="118" height="50" rx="5" class="box warn"/><text x="769.0" y="88" class="bt" text-anchor="middle">BV</text><line x1="830" y1="83.0" x2="847" y2="83.0" class="flow" marker-end="url(#ahnow)"/><rect x="850" y="58" width="118" height="50" rx="5" class="box warn"/><text x="909.0" y="88" class="bt" text-anchor="middle">DM</text><line x1="970" y1="83.0" x2="987" y2="83.0" class="flow" marker-end="url(#ahnow)"/><rect x="990" y="58" width="118" height="50" rx="5" class="box warn"/><text x="1049.0" y="88" class="bt" text-anchor="middle">Reports</text><rect x="150" y="111" width="178" height="20" rx="10" class="syn strong"/><text x="239.0" y="125" class="synt" text-anchor="middle">+ synthetic data (per team)</text><rect x="10" y="140" width="40" height="50" rx="6" class="env"/><text x="30" y="172" class="envk" text-anchor="middle">T</text><rect x="150" y="140" width="118" height="50" rx="5" class="box"/><text x="209.0" y="170" class="bt" text-anchor="middle">Apps</text><line x1="270" y1="165.0" x2="287" y2="165.0" class="flow" marker-end="url(#ahnow)"/><rect x="290" y="140" width="118" height="50" rx="5" class="box"/><text x="349.0" y="170" class="bt" text-anchor="middle">Kafka / extracts</text><line x1="410" y1="165.0" x2="427" y2="165.0" class="flow" marker-end="url(#ahnow)"/><rect x="430" y="140" width="118" height="50" rx="5" class="box"/><text x="489.0" y="170" class="bt" text-anchor="middle">Lake</text><line x1="550" y1="165.0" x2="567" y2="165.0" class="flow" marker-end="url(#ahnow)"/><rect x="570" y="140" width="118" height="50" rx="5" class="box warn"/><text x="629.0" y="170" class="bt" text-anchor="middle">DV</text><line x1="690" y1="165.0" x2="707" y2="165.0" class="flow" marker-end="url(#ahnow)"/><rect x="710" y="140" width="118" height="50" rx="5" class="box warn"/><text x="769.0" y="170" class="bt" text-anchor="middle">BV</text><line x1="830" y1="165.0" x2="847" y2="165.0" class="flow" marker-end="url(#ahnow)"/><rect x="850" y="140" width="118" height="50" rx="5" class="box warn"/><text x="909.0" y="170" class="bt" text-anchor="middle">DM</text><line x1="970" y1="165.0" x2="987" y2="165.0" class="flow" marker-end="url(#ahnow)"/><rect x="990" y="140" width="118" height="50" rx="5" class="box warn"/><text x="1049.0" y="170" class="bt" text-anchor="middle">Reports</text><rect x="150" y="193" width="178" height="20" rx="10" class="syn strong"/><text x="239.0" y="207" class="synt" text-anchor="middle">+ synthetic data (per team)</text><rect x="10" y="222" width="40" height="50" rx="6" class="env"/><text x="30" y="254" class="envk" text-anchor="middle">A</text><rect x="150" y="222" width="118" height="50" rx="5" class="box"/><text x="209.0" y="252" class="bt" text-anchor="middle">Apps</text><line x1="270" y1="247.0" x2="287" y2="247.0" class="flow" marker-end="url(#ahnow)"/><rect x="290" y="222" width="118" height="50" rx="5" class="box"/><text x="349.0" y="252" class="bt" text-anchor="middle">Kafka / extracts</text><line x1="410" y1="247.0" x2="427" y2="247.0" class="flow" marker-end="url(#ahnow)"/><rect x="430" y="222" width="118" height="50" rx="5" class="box"/><text x="489.0" y="252" class="bt" text-anchor="middle">Lake</text><line x1="550" y1="247.0" x2="567" y2="247.0" class="flow" marker-end="url(#ahnow)"/><rect x="570" y="222" width="118" height="50" rx="5" class="box warn"/><text x="629.0" y="252" class="bt" text-anchor="middle">DV</text><line x1="690" y1="247.0" x2="707" y2="247.0" class="flow" marker-end="url(#ahnow)"/><rect x="710" y="222" width="118" height="50" rx="5" class="box warn"/><text x="769.0" y="252" class="bt" text-anchor="middle">BV</text><line x1="830" y1="247.0" x2="847" y2="247.0" class="flow" marker-end="url(#ahnow)"/><rect x="850" y="222" width="118" height="50" rx="5" class="box warn"/><text x="909.0" y="252" class="bt" text-anchor="middle">DM</text><line x1="970" y1="247.0" x2="987" y2="247.0" class="flow" marker-end="url(#ahnow)"/><rect x="990" y="222" width="118" height="50" rx="5" class="box warn"/><text x="1049.0" y="252" class="bt" text-anchor="middle">Reports</text><rect x="150" y="275" width="178" height="20" rx="10" class="syn strong"/><text x="239.0" y="289" class="synt" text-anchor="middle">+ synthetic data (per team)</text><rect x="10" y="326" width="40" height="50" rx="6" class="env prod"/><text x="30" y="358" class="envk" text-anchor="middle">P</text><rect x="150" y="326" width="118" height="50" rx="5" class="box pbox"/><text x="209.0" y="356" class="bt" text-anchor="middle">Apps</text><line x1="270" y1="351.0" x2="287" y2="351.0" class="flow" marker-end="url(#ahnow)"/><rect x="290" y="326" width="118" height="50" rx="5" class="box pbox"/><text x="349.0" y="356" class="bt" text-anchor="middle">Kafka / extracts</text><line x1="410" y1="351.0" x2="427" y2="351.0" class="flow" marker-end="url(#ahnow)"/><rect x="430" y="326" width="118" height="50" rx="5" class="box pbox"/><text x="489.0" y="356" class="bt" text-anchor="middle">Lake</text><line x1="550" y1="351.0" x2="567" y2="351.0" class="flow" marker-end="url(#ahnow)"/><rect x="570" y="326" width="118" height="50" rx="5" class="box pbox"/><text x="629.0" y="356" class="bt" text-anchor="middle">DV</text><line x1="690" y1="351.0" x2="707" y2="351.0" class="flow" marker-end="url(#ahnow)"/><rect x="710" y="326" width="118" height="50" rx="5" class="box pbox"/><text x="769.0" y="356" class="bt" text-anchor="middle">BV</text><line x1="830" y1="351.0" x2="847" y2="351.0" class="flow" marker-end="url(#ahnow)"/><rect x="850" y="326" width="118" height="50" rx="5" class="box pbox"/><text x="909.0" y="356" class="bt" text-anchor="middle">DM</text><line x1="970" y1="351.0" x2="987" y2="351.0" class="flow" marker-end="url(#ahnow)"/><rect x="990" y="326" width="118" height="50" rx="5" class="box pbox"/><text x="1049.0" y="356" class="bt" text-anchor="middle">Reports</text><line x1="50" y1="351.0" x2="100" y2="351.0" stroke="#9aa3ad" stroke-width="2.5" stroke-dasharray="6 5"/><line x1="100" y1="351.0" x2="100" y2="83.0" stroke="#9aa3ad" stroke-width="2.5" stroke-dasharray="6 5"/><line x1="100" y1="83.0" x2="146" y2="83.0" stroke="#9aa3ad" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#ahrnow)"/><line x1="100" y1="165.0" x2="146" y2="165.0" stroke="#9aa3ad" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#ahrnow)"/><line x1="100" y1="247.0" x2="146" y2="247.0" stroke="#9aa3ad" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#ahrnow)"/><g class="xmark"><line x1="116.0" y1="74.0" x2="134.0" y2="92.0"/><line x1="116.0" y1="92.0" x2="134.0" y2="74.0"/></g><g class="xmark"><line x1="116.0" y1="156.0" x2="134.0" y2="174.0"/><line x1="116.0" y1="174.0" x2="134.0" y2="156.0"/></g><g class="xmark"><line x1="116.0" y1="238.0" x2="134.0" y2="256.0"/><line x1="116.0" y1="256.0" x2="134.0" y2="238.0"/></g><text x="88" y="312" class="refl" transform="rotate(-90 88 312)" fill="#a3262a">refreshes STOPPED</text></svg><div class="legend"><span><i class="lg x"></i>No more refreshes from P</span><span><i class="lg syn strong"></i>Non-prod content = synthetic data, generated per team</span><span><i class="lg warn"></i>Downstream EDW layers in D/T/A built on that content</span></div><p class="foot-note">The realistic base is gone. What remains in D/T/A is whatever each team generates &mdash; and every EDW layer in D/T/A is built on it.</p></div><div class="footer"><span>Hopper EDW &middot; Privacy in the DTAP street &middot; As-Is</span><span>5 / 16</span></div><aside class="speaker-notes">This is the pivot of the deck. The amber boxes are not &quot;broken&quot; — the pipelines still run — but what they contain no longer resembles production.</aside></section><section class="slide " data-title="Who is hurt, and how"><h2>Who is hurt, and how</h2><div class="content"><div class="grid4">
+<div class="card"><h4>Data engineers</h4><p>Can't write meaningful data tests; can't tell a load bug from bad test data.</p></div>
+<div class="card"><h4>Report &amp; dashboard builders</h4><p>Build on junk and non-representative content; results can't be judged.</p></div>
+<div class="card"><h4>Ops, scheduling, DBA, network</h4><p>Can't predict how loads and queries behave in production.</p></div>
+<div class="card"><h4>Source application teams</h4><p>Each generates its own synthetic data; must onboard new data <i>before</i> it exists in P.</p></div>
+<div class="card"><h4>Architects</h4><p>Cross-application integrity and test strategy have no owner across the street.</p></div>
+<div class="card"><h4>Security &amp; privacy officers</h4><p>Must be confident the rule holds &mdash; also for every new workaround.</p></div>
+<div class="card"><h4>Business users</h4><p>Indirectly: issues that could have been found in D/T/A surface in production.</p></div>
+<div class="card hl"><h4>Common thread</h4><p>Everybody tests against data that doesn&rsquo;t resemble reality.</p></div>
+</div></div><div class="footer"><span>Hopper EDW &middot; Privacy in the DTAP street &middot; As-Is</span><span>6 / 16</span></div><aside class="speaker-notes">Check with the room whether anyone is missing. The &quot;architects&quot; and &quot;business users&quot; lines are interpretations, not reported complaints — invite them to correct.</aside></section><section class="slide problem" data-title="Problem 1: Production behaviour can&#x27;t be predicted"><h2>Problem 1: Production behaviour can&#x27;t be predicted</h2><div class="content"><div class="pnum">Problem 1</div>
+<div class="scc">
+<div class="col"><h4><span class="dot s"></span>Symptom</h4><ul><li>Hard to estimate how <b>queries</b> and <b>ETL loads</b> will behave in production</li><li>Affects scheduling, database, ETL tooling and network</li></ul></div>
+<div class="col"><h4><span class="dot r"></span>Root cause</h4><ul><li>No representative <b>volumes</b> in D/T/A</li><li>No representative <b>distributions</b> (skew, cardinalities, history depth)</li></ul></div>
+<div class="col"><h4><span class="dot c"></span>Consequence</h4><ul><li>Load windows, indexes, partitioning and tuning are effectively first tested in P</li><li>Performance surprises surface late, under production pressure</li></ul></div>
+</div><div class="who"><b>Who feels it most:</b> ops, scheduling, DBA &amp; network; data engineers</div></div><div class="footer"><span>Hopper EDW &middot; Privacy in the DTAP street &middot; As-Is</span><span>7 / 16</span></div><aside class="speaker-notes">We have no numbers to share here, and that&#x27;s partly the point: without representative data in non-prod, nobody can produce them. Skew/cardinality are examples of what &#x27;distribution&#x27; means, not measured findings.</aside></section><section class="slide problem" data-title="Problem 2: Reports and dashboards can&#x27;t be built properly"><h2>Problem 2: Reports and dashboards can&#x27;t be built properly</h2><div class="content"><div class="pnum">Problem 2</div>
+<div class="scc">
+<div class="col"><h4><span class="dot s"></span>Symptom</h4><ul><li>Lots of <b>junk data</b> in non-prod</li><li><b>Non-representative content</b>: values, combinations and trends that don't look like the real thing</li></ul></div>
+<div class="col"><h4><span class="dot r"></span>Root cause</h4><ul><li>Synthetic data is generated per application, without the business reality in mind</li><li>No realistic base underneath since refreshes stopped</li></ul></div>
+<div class="col"><h4><span class="dot c"></span>Consequence</h4><ul><li>Builders can't judge whether a report is <i>right</i> &mdash; only whether it runs</li><li>Validation shifts to production, with real users looking</li></ul></div>
+</div><div class="who"><b>Who feels it most:</b> report &amp; dashboard builders; business users (indirectly)</div></div><div class="footer"><span>Hopper EDW &middot; Privacy in the DTAP street &middot; As-Is</span><span>8 / 16</span></div><aside class="speaker-notes">A dashboard on junk data can be technically correct and still impossible to review. The review moves to production.</aside></section><section class="slide problem" data-title="Problem 3: Data tests lose their meaning"><h2>Problem 3: Data tests lose their meaning</h2><div class="content"><div class="pnum">Problem 3</div>
+<div class="scc">
+<div class="col"><h4><span class="dot s"></span>Symptom</h4><ul><li>Hard to add data tests: <b>referential integrity</b>, <b>not-null</b> keys/values, <b>uniqueness</b></li><li>Trial-and-error; many tests fail</li></ul></div>
+<div class="col"><h4><span class="dot r"></span>Root cause</h4><ul><li>Test data does not respect the rules the tests check</li><li>A failure can't be attributed: code or data?</li></ul></div>
+<div class="col"><h4><span class="dot c"></span>Consequence</h4><ul><li>Nobody cares anymore: <b>&ldquo;the data is bad&rdquo;</b> is always available as excuse, even when it isn't the real cause</li><li>Alarm fatigue / broken-windows effect on data quality</li></ul></div>
+</div><div class="cycle">
+<div class="cstep">Tests written without realistic data</div><div class="carrow">&rarr;</div>
+<div class="cstep">Many tests fail</div><div class="carrow">&rarr;</div>
+<div class="cstep">&ldquo;The data is bad&rdquo; explains every failure</div><div class="carrow">&rarr;</div>
+<div class="cstep">Failures ignored &mdash; nobody cares anymore</div><div class="carrow">&rarr;</div>
+<div class="cstep warnstep">Real defects hide among the noise</div>
+<div class="cback">&#8634; and the next test is written the same way</div>
+</div><div class="who"><b>Who feels it most:</b> data engineers; architects (test strategy)</div></div><div class="footer"><span>Hopper EDW &middot; Privacy in the DTAP street &middot; As-Is</span><span>9 / 16</span></div><aside class="speaker-notes">This is the most corrosive one: it doesn&#x27;t just slow us down, it erodes the culture of data quality. Once a red test is normal, a red test means nothing.</aside></section><section class="slide problem" data-title="Problem 4: Cross-application referential integrity"><h2>Problem 4: Cross-application referential integrity</h2><div class="content"><div class="pnum">Problem 4</div><div class="cols2 wide-l">
+<div><h4><span class="dot s"></span>Symptom</h4><ul><li>Relations <b>across</b> source applications don't hold in non-prod</li><li>Already the case <i>with</i> refreshes; worse now</li></ul>
+<h4><span class="dot r"></span>Root cause</h4><ul><li>Each team generates synthetic data independently, for its own application</li><li>The EDW is precisely where the applications meet</li></ul>
+<h4><span class="dot c"></span>Consequence</h4><ul><li>DV/BV/DM integration can't really be tested before production</li><li>Feeds Problem 3: RI tests fail &ldquo;by design&rdquo;</li></ul></div>
+<div class="ri">
+<div class="riapp"><div class="rih">App A &middot; team A</div><div class="rib">Generates its own synthetic <b>customers</b></div></div>
+<div class="riapp"><div class="rih">App B &middot; team B</div><div class="rib">Generates <b>orders</b> referring to customers that exist only in its own test data</div></div>
+<div class="riapp"><div class="rih">App C &middot; team C</div><div class="rib">Reuses the same business keys with different meaning &mdash; or invents new ones</div></div>
+<div class="riarrow">&darr; &darr; &darr;</div>
+<div class="riedw"><b>EDW (DV &rarr; BV &rarr; DM)</b>: integrates on shared business keys &rarr; orphan links, unmatched hubs, joins that drop or multiply rows</div>
+<div class="ricap">Illustrative example</div>
+</div></div></div><div class="footer"><span>Hopper EDW &middot; Privacy in the DTAP street &middot; As-Is</span><span>10 / 16</span></div><aside class="speaker-notes">The example is illustrative, not a specific incident. The point: a single application&#x27;s test data can be internally consistent and still be useless for the EDW, whose value is integrating across applications.</aside></section><section class="slide " data-title="Problem 5: Onboarding sources that don&#x27;t exist in production yet"><h2>Problem 5: Onboarding sources that don&#x27;t exist in production yet</h2><div class="content"><div class="pnum">Problem 5</div>
+<div class="cols2 wide-r">
+<div>
+<p class="lead">New or modified source data must be onboarded from D/T/A <b>before</b> it exists in production.</p>
+<h4>Example</h4>
+<ul><li>A new application is being developed</li><li>A new <b>Kafka topic</b> sends CRUD messages</li><li>It must be ingested into the development EDW and data lake, and the integration tested in <b>DV, BV, DM</b> &mdash; before it reaches P</li></ul>
+<div class="callout"><b>So &ldquo;read everything from production and mask it&rdquo; cannot be the whole answer:</b> for these sources there <i>is</i> no production data to mask.</div>
+</div>
+<div>
+<table class="onb">
+<thead><tr><th></th><th>New app</th><th>Kafka topic</th><th>Data lake</th><th>DV / BV / DM</th></tr></thead>
+<tbody>
+<tr><th>D</th><td class="y">&#10003;</td><td class="y">&#10003;</td><td class="y">must ingest</td><td class="y">must test</td></tr>
+<tr><th>T</th><td class="y">&#10003;</td><td class="y">&#10003;</td><td class="y">must ingest</td><td class="y">must test</td></tr>
+<tr><th>A</th><td class="y">&#10003;</td><td class="y">&#10003;</td><td class="y">must ingest</td><td class="y">must test</td></tr>
+<tr class="p"><th>P</th><td class="n">not yet</td><td class="n">not yet</td><td class="n">&mdash;</td><td class="n">&mdash;</td></tr>
+</tbody></table>
+<p class="cap2">The only data for this source is non-production data.</p>
+</div></div></div><div class="footer"><span>Hopper EDW &middot; Privacy in the DTAP street &middot; As-Is</span><span>11 / 16</span></div><aside class="speaker-notes">This is the constraint that killed the naive idea of &#x27;just read prod and mask it&#x27;. Any solution has to work in two modes at once: masked production data for what exists, and non-production data for what doesn&#x27;t exist in P yet — and both must meet in the same DV/BV/DM.</aside></section><section class="slide " data-title="Previous attempts, and why these problems are hard"><h2>Previous attempts, and why these problems are hard</h2><div class="content"><div class="cols2">
+<div>
+<h3>Tried at organisation level &mdash; did not succeed</h3>
+<div class="card att"><h4>Better synthetic data generators across the source applications</h4></div>
+<div class="card att"><h4>Data masking on the older Oracle DWH, written in PL/SQL</h4></div>
+<p class="muted">Both failed for the simple reason that these are very hard problems to solve.</p>
+</div>
+<div>
+<h3>Why it's inherently hard</h3>
+<ul class="hard">
+<li><b>Consistency across systems</b> &mdash; masked or generated values must line up across many applications</li>
+<li><b>Keys reused across applications</b> &mdash; masking a key in one place breaks joins elsewhere, unless done identically</li>
+<li><b>Re-identification risk</b> &mdash; combinations of non-PII fields can still point to a person</li>
+<li><b>Statistical fidelity vs. privacy</b> &mdash; the more realistic, the closer to the original</li>
+<li><b>Maintenance</b> &mdash; every schema change, in every application, must be followed</li>
+</ul>
+</div></div></div><div class="footer"><span>Hopper EDW &middot; Privacy in the DTAP street &middot; As-Is</span><span>12 / 16</span></div><aside class="speaker-notes">We don&#x27;t have a post-mortem of these attempts; the right-hand column lists general reasons why this class of problem is hard, not the documented reasons these specific attempts failed. Worth asking people who were involved.</aside></section><section class="slide " data-title="Work in progress: conditional data masking (hopper-edw #250)"><h2>Work in progress: conditional data masking (hopper-edw #250)</h2><div class="content"><div class="cols2">
+<div>
+<h3>The idea</h3>
+<ul>
+<li>Mask fields in Hopper EDW <b>source models (.hsm)</b>, <b>conditionally per environment</b> &mdash; e.g. mask unless <code>${LCE}</code> matches PRD/ACC</li>
+<li>Uses Apache Hop <b>MaskingPattern</b> metadata and the <b>MaskFields</b> transform, injected in-stream before DV loads, <code>jdbc:hop-hsm:</code> queries and previews</li>
+<li>Explicitly <b>not a security boundary</b>: devs with direct source-DB credentials can still see raw data</li>
+</ul>
+<h3>Documented limits (Hop 2.20.0)</h3>
+<ul class="tight">
+<li>DATE/TIMESTAMP: only SET_NULL</li>
+<li>DatabaseMaskingStore commits per distinct new value</li>
+<li>MaskFields only on the Hop engine (not Beam/Spark)</li>
+<li>Masked PII keys need persistent DATABASE-backed patterns with a hashSecret to stay unique across runs</li>
+</ul>
+</div>
+<div>
+<h3>Why it doesn't solve the whole picture on its own</h3>
+<ul class="gaps">
+<li>It masks <b>what flows from the sources</b>; production data still has to flow into non-prod</li>
+<li>Does not address <b>D/T/A-only new sources</b> (Problem 5)</li>
+<li>Does not address <b>volumes / distributions</b> as such (Problem 1)</li>
+<li>Does not fix <b>cross-app consistency of synthetic data</b> (Problem 4)</li>
+</ul>
+<p class="src">github.com/ProjectDataHopper/hopper-edw/issues/250</p>
+</div></div></div><div class="footer"><span>Hopper EDW &middot; Privacy in the DTAP street &middot; As-Is</span><span>13 / 16</span></div><aside class="speaker-notes">Present #250 as current thinking, not a decision. It&#x27;s a useful building block — the gaps column is not a criticism, just what&#x27;s left of the problem space. Security officers: note the &#x27;not a security boundary&#x27; statement.</aside></section><section class="slide " data-title="The problem space at a glance"><h2>The problem space at a glance</h2><div class="content"><table class="matrix"><thead><tr><th>Problem &darr; / stakeholder &rarr;</th><th>Data eng.</th><th>Report builders</th><th>Ops / DBA</th><th>Source app teams</th><th>Architects</th><th>Security / privacy</th><th>Business users</th></tr></thead><tbody><tr><th>1 &middot; Prod behaviour unpredictable</th><td><span class="m p" title="primary">&#9679;</span></td><td><span class="m s" title="affected">&#9675;</span></td><td><span class="m p" title="primary">&#9679;</span></td><td></td><td><span class="m s" title="affected">&#9675;</span></td><td></td><td></td></tr><tr><th>2 &middot; Reports on junk data</th><td><span class="m s" title="affected">&#9675;</span></td><td><span class="m p" title="primary">&#9679;</span></td><td></td><td></td><td></td><td></td><td><span class="m p" title="primary">&#9679;</span></td></tr><tr><th>3 &middot; Data tests lose meaning</th><td><span class="m p" title="primary">&#9679;</span></td><td><span class="m s" title="affected">&#9675;</span></td><td></td><td></td><td><span class="m s" title="affected">&#9675;</span></td><td></td><td><span class="m s" title="affected">&#9675;</span></td></tr><tr><th>4 &middot; Cross-app integrity</th><td><span class="m p" title="primary">&#9679;</span></td><td><span class="m p" title="primary">&#9679;</span></td><td></td><td><span class="m p" title="primary">&#9679;</span></td><td><span class="m p" title="primary">&#9679;</span></td><td></td><td></td></tr><tr><th>5 &middot; D/T/A-only sources</th><td><span class="m p" title="primary">&#9679;</span></td><td><span class="m s" title="affected">&#9675;</span></td><td></td><td><span class="m p" title="primary">&#9679;</span></td><td><span class="m s" title="affected">&#9675;</span></td><td><span class="m s" title="affected">&#9675;</span></td><td></td></tr><tr><th>Rule must keep holding</th><td><span class="m s" title="affected">&#9675;</span></td><td><span class="m s" title="affected">&#9675;</span></td><td><span class="m s" title="affected">&#9675;</span></td><td><span class="m s" title="affected">&#9675;</span></td><td><span class="m s" title="affected">&#9675;</span></td><td><span class="m p" title="primary">&#9679;</span></td><td></td></tr></tbody></table>
+<div class="legend mt"><span><span class="m p" title="primary">&#9679;</span> primarily hurt</span><span><span class="m s" title="affected">&#9675;</span> also affected</span><span class="muted">Qualitative reading of the problems above &mdash; to be validated with the stakeholders.</span></div>
+<p class="foot-note">In <b>all</b> non-production environments (D, T, A) &mdash; and every problem is discovered, too late, in P.</p></div><div class="footer"><span>Hopper EDW &middot; Privacy in the DTAP street &middot; As-Is</span><span>14 / 16</span></div><aside class="speaker-notes">This matrix is a judgement call based on the problem descriptions, not a survey. Ask each stakeholder group to correct their own column.</aside></section><section class="slide " data-title="What any solution must answer"><h2>What any solution must answer</h2><div class="content"><div class="cols2">
+<div>
+<h3>Requirements</h3>
+<ol class="req">
+<li>Respect the rule: <b>no unmasked production data</b> in D/T/A</li>
+<li>Work for sources that <b>exist only in D/T/A</b> (new Kafka topics, changed schemas)</li>
+<li>Keep <b>referential integrity across applications</b>, so DV/BV/DM integration can be tested</li>
+<li>Give <b>representative volumes and distributions</b> for performance and scheduling</li>
+<li>Make data tests <b>meaningful again</b>: a failing test must point to a real cause</li>
+<li>Be <b>maintainable</b> as source schemas change</li>
+</ol>
+</div>
+<div>
+<h3>Open questions</h3>
+<ul class="q">
+<li>Who owns non-prod data <b>across</b> application teams?</li>
+<li>Where is masking a <b>security boundary</b>, and where only a convenience?</li>
+<li>How realistic is realistic enough &mdash; per stakeholder?</li>
+<li>How do masked-prod data and D/T/A-only data <b>meet</b> in the same DV?</li>
+<li>Which re-identification risk is acceptable, and who decides?</li>
+<li>What can the EDW solve alone, and what needs the source teams?</li>
+</ul>
+</div></div></div><div class="footer"><span>Hopper EDW &middot; Privacy in the DTAP street &middot; As-Is</span><span>15 / 16</span></div><aside class="speaker-notes">These are the yardsticks for deck 2. Any proposal should be scored against all six requirements, not just the one it&#x27;s best at.</aside></section><section class="slide title" data-title="Next: brainstorm solutions"><div class="content"><div class="titlewrap next">
+<div class="kicker">Deck 2 of 2</div>
+<h1 class="big">Next: brainstorm solutions</h1>
+<div class="cols2 nextcols">
+<div class="card"><h4>Methodology</h4><p>Processes, ownership and agreements across the DTAP street and the source-application teams.</p></div>
+<div class="card"><h4>Software</h4><p>Tooling in and around Apache Hop / Hopper EDW &mdash; building on, and beyond, #250.</p></div>
+</div>
+<p class="sub2">Before we start: is anything missing or wrong in this As-Is picture?</p>
+</div></div><div class="footer"><span>Hopper EDW &middot; Privacy in the DTAP street &middot; As-Is</span><span>16 / 16</span></div><aside class="speaker-notes">Close by collecting corrections to the As-Is. Only then move to deck 2.</aside></section></div><div id="notes"></div><script>
+(function(){
+var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0,stage=document.getElementById('stage'),notes=document.getElementById('notes');
+function fit(){var s=Math.min(window.innerWidth/1280,window.innerHeight/720);stage.style.transform='scale('+s+') translate(-50%,-50%)';stage.style.transformOrigin='0 0';stage.style.left='50%';stage.style.top='50%';stage.style.transform='translate(-50%,-50%) scale('+s+')';stage.style.transformOrigin='center center';}
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach(function(s,k){s.classList.toggle('active',k===cur)});
+ var n=slides[cur].querySelector('.speaker-notes');notes.innerHTML='<div class="nh">Speaker notes &middot; slide '+(cur+1)+'</div>'+(n?n.innerHTML:'');
+ if(location.hash!=='#'+(cur+1))history.replaceState(null,'','#'+(cur+1));}
+document.addEventListener('keydown',function(e){var k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='ArrowDown'){show(cur+1);e.preventDefault();}
+ else if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp'){show(cur-1);e.preventDefault();}
+ else if(k==='Home')show(0);else if(k==='End')show(slides.length-1);
+ else if(k==='n'||k==='N')notes.classList.toggle('show');
+ else if(k==='f'||k==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen();}});
+document.addEventListener('click',function(e){if(e.target.closest('#notes')||e.target.closest('a'))return;if(e.clientX<window.innerWidth/3)show(cur-1);else show(cur+1);});
+window.addEventListener('resize',fit);window.addEventListener('hashchange',function(){var h=parseInt(location.hash.slice(1),10);if(h&&h-1!==cur)show(h-1);});
+setTimeout(function(){document.getElementById('help').classList.add('gone')},3000);if(location.hash)document.getElementById('help').classList.add('gone');fit();var h=parseInt(location.hash.slice(1),10);show(h?h-1:0);
+if(/[?&]notes/.test(location.search))notes.classList.add('show');
+})();
+</script></body></html>

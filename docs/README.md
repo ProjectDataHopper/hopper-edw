@@ -56,6 +56,7 @@ Architecture pictures are **committed SVGs** (`docs/images/diagrams/`) generated
 | [presentations/hop-data-vault-overview.md](presentations/hop-data-vault-overview.md) | High-level slide deck: goals, architecture, hybrid warehouses |
 | [presentations/edw-component-explorer.html](presentations/edw-component-explorer.html) | Clickable EDW overview: each block opens the layer, the model, screenshots, and the docs behind it |
 | [presentations/full-stack-transparency.md](presentations/full-stack-transparency.md) | **20-minute talk:** full-stack transparency (issue #190). Interactive deck: [full-stack-transparency.html](presentations/full-stack-transparency.html), slides: [full-stack-transparency.pptx](presentations/full-stack-transparency.pptx), clickable EDW overview: [edw-component-explorer.html](presentations/edw-component-explorer.html) |
+| [presentations/privacy-dtap/README.md](presentations/privacy-dtap/README.md) | **As-Is deck:** privacy-safe non-production data in a DTAP street (issue #250). Open [as-is.html](presentations/privacy-dtap/as-is.html) in a browser. Deck 1 of 2. |
 
 ## Data Catalog and sources
 
