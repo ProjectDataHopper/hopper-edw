@@ -81,7 +81,7 @@ Project `@HopMetadata` objects are always listed by Hop; the plugin adds **conte
 |Name, description, default catalog connection, **DV/BV/DM model file paths**
 
 |Data catalog connection
-|`data-catalog`
+|`edw-data-catalog`
 |Name, description, nested catalog settings (for example FILE storage directory)
 
 |Execution metrics profile

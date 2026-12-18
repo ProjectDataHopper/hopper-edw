@@ -4,6 +4,10 @@ All notable changes to Data Hopper EDW (formerly hop-datavault) are documented i
 
 ## [Unreleased]
 
+### Data catalog metadata key (issue #251)
+
+- Renamed `DataCatalogMeta`’s `@HopMetadata` key from `data-catalog` to `edw-data-catalog` so it no longer collides with Apache Hop 2.21’s built-in `data-catalog` metadata type. Existing projects must move their EDW `FILE` catalog connection files from `metadata/data-catalog/` to `metadata/edw-data-catalog/` (file contents and connection-name references are unchanged).
+
 ## [1.1.0] — 2026-11-10
 
 Requires **Apache Hop 2.20.0** and **Java 21**.

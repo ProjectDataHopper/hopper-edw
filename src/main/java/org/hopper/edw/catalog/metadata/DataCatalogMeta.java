@@ -31,7 +31,7 @@ import org.hopper.edw.datavault.metadata.EdwMetadataCategory;
  * nested {@link IDataCatalog} implementation (similar to {@code DatabaseMeta} / {@code IDatabase}).
  */
 @HopMetadata(
-    key = "data-catalog",
+    key = "edw-data-catalog",
     name = "i18n::DataCatalogMeta.name",
     description = "i18n::DataCatalogMeta.description",
     image = "data-catalog.svg",

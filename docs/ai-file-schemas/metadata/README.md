@@ -10,7 +10,7 @@ ${PROJECT_HOME}/metadata/<metadata-key>/<name>.json
 
 | Folder key | Purpose doc | JSON Schema |
 |------------|-------------|-------------|
-| `data-catalog` | [data-catalog.md](data-catalog.md) | [data-catalog.schema.json](data-catalog.schema.json) |
+| `edw-data-catalog` | [data-catalog.md](data-catalog.md) | [data-catalog.schema.json](data-catalog.schema.json) |
 | `resource-definition-group` | [resource-definition-group.md](resource-definition-group.md) | [resource-definition-group.schema.json](resource-definition-group.schema.json) |
 | `execution-metrics-profile` | [execution-metrics-profile.md](execution-metrics-profile.md) | [execution-metrics-profile.schema.json](execution-metrics-profile.schema.json) |
 | `data-quality-rule-set` | [data-quality-rule-set.md](data-quality-rule-set.md) | [data-quality-rule-set.schema.json](data-quality-rule-set.schema.json) |

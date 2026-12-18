@@ -153,6 +153,8 @@ Published release artifacts for **1.1.0**:
 3. Restart Hop GUI.
 4. New metadata types appear under **Metadata → EDW**. **Data Vault Update**, **Business Vault Update**, **Validate resource definitions**, **Export data lineage**, and **Update resource definition group** actions are available in workflows. `.hsm`, `.hdv`, `.hbv`, `.hdm`, and `.hlv` files open in Explorer tabs.
 
+> **Upgrading from 1.1.0 or earlier:** The EDW data catalog connection metadata key was renamed from `data-catalog` to `edw-data-catalog` (issue #251) to avoid colliding with Apache Hop 2.21’s built-in `data-catalog` metadata type. In existing projects, move your EDW catalog connection files (such as `local-catalog.json` with the `FILE` backend) from `metadata/data-catalog/` to `metadata/edw-data-catalog/`. The JSON contents and all references by connection name stay unchanged.
+
 ### Hop Marketplace
 
 On **Apache Hop 2.20.0**, import the repository definition ([`hop-marketplace-repo.yaml`](hop-marketplace-repo.yaml)). That registers hop-community-plugins and lists release **1.1.0** from [`hop-marketplace-catalog.yaml`](hop-marketplace-catalog.yaml). Applying the same URL installs the plugin and does not add it to the Marketplace Plugins tab.

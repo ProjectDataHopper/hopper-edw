@@ -15,7 +15,7 @@ Harvest does **not** rewrite working-tree contracts. Apply-harvest and Refresh f
 
 == Local file catalog
 
-Sample projects use a file-based catalog configured in `metadata/data-catalog/local-catalog.json`:
+Sample projects use a file-based catalog configured in `metadata/edw-data-catalog/local-catalog.json`:
 
 [source,json]
 ----

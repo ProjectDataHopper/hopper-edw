@@ -1,8 +1,8 @@
-# `metadata/data-catalog` — Data catalog connection
+# `metadata/edw-data-catalog` — Data catalog connection
 
 **Java:** `org.hopper.edw.catalog.metadata.DataCatalogMeta`  
 **Schema:** [data-catalog.schema.json](data-catalog.schema.json)  
-**Example:** `retail-example/metadata/data-catalog/local-catalog.json`
+**Example:** `retail-example/metadata/edw-data-catalog/local-catalog.json`
 
 ## Purpose
 
@@ -29,6 +29,6 @@ Models reference this via configuration `dataCatalogConnection` = `local-catalog
 ## Anti-patterns
 
 - Pointing `storageDirectory` at a non-writable or absolute host path.  
-- Creating catalog **sources** as files under `metadata/data-catalog/` — wrong place.  
+- Creating catalog **sources** as files under `metadata/edw-data-catalog/` — wrong place.  
 - Putting source/target column lists in top-level `rowMetaXml` — use structured fields on the record definition (see [catalog-record-definition.md](catalog-record-definition.md)).  
 

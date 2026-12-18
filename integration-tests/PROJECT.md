@@ -59,7 +59,7 @@ integration-tests/
 | Path | Purpose |
 |------|---------|
 | `metadata/data-vault-configuration/` | Hash / naming / satellite strategy (`vault-config`, `load-end-date-config`) |
-| `metadata/data-catalog/` | Data catalog connections (`local-catalog` → `catalog-data/`, `vault-catalog` → `vault-catalog/`) |
+| `metadata/edw-data-catalog/` | Data catalog connections (`local-catalog` → `catalog-data/`, `vault-catalog` → `vault-catalog/`) |
 | `catalog-data/hop/integration-tests/sources/` | DV record sources (CRM feeds, field layouts, groups) under namespace `hop/integration-tests/sources` — read by pipelines and DV Update |
 | `vault-catalog/` | Runtime catalog output from Data Vault Update publish (gitignored); Docker test scripts reclaim ownership so Hop GUI runs can write here |
 

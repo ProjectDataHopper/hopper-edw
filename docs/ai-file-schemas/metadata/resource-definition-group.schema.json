@@ -12,7 +12,7 @@
     "virtualPath": { "type": "string" },
     "dataCatalogConnection": {
       "type": "string",
-      "description": "Name of metadata/data-catalog entry."
+      "description": "Name of metadata/edw-data-catalog entry."
     },
     "businessProcessCatalog": {
       "type": "string",

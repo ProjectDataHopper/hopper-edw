@@ -28,7 +28,7 @@ How Data Hopper EDW artifacts compose a typical project.
   metadata/resource-definition-group/*.json
        lists paths to .hdv / .hbv / .hdm for validation & group update
 
-  metadata/data-catalog/*.json
+  metadata/edw-data-catalog/*.json
        points at catalog storage root
 
   metadata/rdbms/*.json          (Hop core) CRM / Vault / OPS connections
@@ -47,7 +47,7 @@ Layout is **never** a top-level `rowMetaXml` on write. Details: [metadata/catalo
 | BV SCD2 | `models/retail-360.hbv` → `dataVaultModelPath` → retail-360.hdv |
 | Dimensional | `models/retail-f-orders.hdm`, `retail-conformed-dims.hdm`, … |
 | RDG | `metadata/resource-definition-group/retail-sources.json` |
-| Catalog connection | `metadata/data-catalog/local-catalog.json` |
+| Catalog connection | `metadata/edw-data-catalog/local-catalog.json` |
 | Connections | `metadata/rdbms/CRM.json`, `Vault.json`, `OPS.json` |
 
 ## Naming rules AIs often break
